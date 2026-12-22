@@ -1,0 +1,80 @@
+# ═══════════════════════════════════════════════════════════════
+#  ModelGuard AI — Configuration File
+#  Change any threshold here; no code changes needed.
+# ═══════════════════════════════════════════════════════════════
+
+monitoring:
+  # ── Data drift ───────────────────────────────────────────────
+  drift:
+    ks_test_pvalue_threshold: 0.05   # numeric features: KS-test p-value below this = drifted
+    chi2_pvalue_threshold: 0.05      # categorical features: Chi-square p-value below this = drifted
+    psi_threshold: 0.10              # PSI ≥ 0.10 = moderate shift
+    psi_critical: 0.25               # PSI ≥ 0.25 = major shift
+    drift_share_threshold: 0.30      # dataset drift if ≥ 30 % of features drifted
+    critical_share_threshold: 0.50   # CRITICAL alert if ≥ 50 % of features drifted
+    prediction_shift_threshold: 0.10 # alert if share of positive predictions moves ≥ 10 pts
+
+  # ── Model performance ────────────────────────────────────────
+  performance:
+    min_accuracy: 0.75
+    min_f1_score: 0.70
+    min_precision: 0.70
+    min_recall: 0.70
+    max_drop_from_baseline: 0.05     # alert if accuracy/F1 fall > 5 points below baseline
+    degradation_window: 3            # batches used for the trend line
+
+  # ── Fairness / bias ──────────────────────────────────────────
+  bias:
+    demographic_parity_threshold: 0.10   # max gap in approval (positive) rates between groups
+    disparate_impact_threshold: 0.80     # "80 % rule": min/max positive-rate ratio
+    equalized_odds_threshold: 0.15       # max gap in TPR / FPR between groups
+    min_group_size: 20                   # ignore groups smaller than this (too noisy)
+    significance_level: 0.05             # gap must be statistically real (chi-square p < this)
+
+  # ── Data quality ─────────────────────────────────────────────
+  data_quality:
+    max_missing_pct: 5.0             # % missing cells allowed per column
+    max_out_of_range_pct: 5.0        # % of values outside the training min–max
+
+# Weights of each component in the 0–100 Model Health Score
+health_score:
+  weights:
+    drift: 0.30
+    performance: 0.40
+    bias: 0.20
+    data_quality: 0.10
+
+# Model auto-training (used when no .pkl is uploaded)
+model:
+  algorithm: random_forest           # random_forest | gradient_boosting | logistic_regression
+  n_estimators: 150
+  max_depth: 8
+  test_size: 0.20
+  random_seed: 42
+
+pipeline:
+  default_batches: 5
+
+# Alerting
+alerts:
+  enabled: true
+
+# Storage
+storage:
+  history_db: storage/modelguard_history.db
+  uploads_dir: storage/uploads
+  reports_dir: reports
+  max_upload_mb: 50
+
+# Logging
+logging:
+  level: "INFO"                      # DEBUG, INFO, WARNING, ERROR
+  console_level: "ERROR"             # what is echoed to the terminal (full log → logs/)
+  log_to_file: true
+  log_file: "logs/modelguard.log"
+
+# Dashboard
+dashboard:
+  title: "ModelGuard AI"
+  subtitle: "ML Model Monitoring & Observability Platform"
+  version: "2.0.0"

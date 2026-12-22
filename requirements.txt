@@ -1,0 +1,11 @@
+# ModelGuard AI — Python 3.10 – 3.13
+# Install:  pip install -r requirements.txt
+numpy>=1.24
+pandas>=2.0
+scipy>=1.11
+scikit-learn>=1.3
+pyyaml>=6.0
+flask>=3.0
+streamlit>=1.50
+plotly>=5.17
+pytest>=7.0
